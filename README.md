@@ -13,11 +13,12 @@
 | 版本 | 体积 | 特点 | 下载 |
 | --- | --- | --- | --- |
 | 🟢 **绿色免安装 zip** | 560.27 MiB（587,484,911 字节） | 解压即用、便于拷贝与多版本共存，已剔除备份与日志 | [**XINMO-6.0.0-portable.zip**](https://github.com/sixiaomo/XINMO-Launcher/releases/download/v6.0.0/XINMO-6.0.0-portable.zip) |
-| 💿 **安装版 setup.exe** | 708.48 MiB（742,894,104 字节，已签名） | 向导安装、开始菜单 / 桌面快捷方式、可卸载，含完整引擎与公共运行库 | [gta6-xiaomo-site · v6.0.0 Release](https://github.com/sixiaomo/gta6-xiaomo-site/releases/tag/v6.0.0) |
+| 💿 **安装版 setup.exe** | 708.47 MiB（742,894,104 字节，已签名） | 向导安装、开始菜单 / 桌面快捷方式、可卸载，含完整引擎与公共运行库 | [**XINMO-6.0.0-setup.exe**](https://github.com/sixiaomo/XINMO-Launcher/releases/download/v6.0.0/XINMO-6.0.0-setup.exe) |
 
 - 绿色 zip SHA256：`bc1fb9b107dd346cbd9a972579531c5af19e74c8854d83ae11079ccd469b31ff`
 - 安装版 setup SHA256：`621f0f023ef3b310f47bd0819bafab03ba3e6906257942de3f34a9903cfeba88`
 - 官网直链（安装版）：<https://xiaomo-launcher-d3fnx19n106399e8-1320062521.tcloudbaseapp.com/downloads/XINMO-6.0.0-setup.exe>
+- 官网直链（绿色 zip）：<https://xiaomo-launcher-d3fnx19n106399e8-1320062521.tcloudbaseapp.com/downloads/XINMO-6.0.0-portable.zip>
 - 校验方法（PowerShell）：`Get-FileHash .\XINMO-6.0.0-portable.zip -Algorithm SHA256`
 
 > 🔐 安装版使用自签名代码签名证书（CN=Xiaomo Launcher，有效期至 2029-12-05）。全新电脑首次运行若出现 SmartScreen「未知发布者」，点 **更多信息 → 仍要运行** 即可；哈希与上表一致即官方文件。
