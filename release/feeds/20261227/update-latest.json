@@ -1,0 +1,21 @@
+{
+  "latest_version": "7.0.5.0",
+  "version_code": 7005,
+  "channel": "stable",
+  "release_time": "2026-12-27",
+  "force_update": false,
+  "min_supported_version": "",
+  "release_notes": "【XINMO 7.0.5 正式版 · 2026-12-27】\n\n1. 云存档：改用非腾讯 Supabase Storage 直传/直下（轻量鉴权 + 预签名，40MB/片，80MB 上限），不再使用腾讯 COS 存云存档；\n2. 公告弹窗改版：每次启动自动弹一次，仅点「已阅读」/关闭仅本次隐藏，明确勾选「以后都不要再弹」才持久静默；\n3. 小寞助手 AI：合入最新前端，AI 问答走 Supabase Edge Function xm-ai；\n4. 仅全量更新（无 7.0.4 → 7.0.5 增量）；\n5. 安装包：Xinmo70-VODKA-rc3-HAN-Setup-7.0.5.exe（939,051,392 字节），SHA256：5AD8A4750B8DA703ACC5D1BF3825E9626FADB653F66EB15A43C5113D56BF94B0；已用 Xiaomo Launcher 自签名证书签名。\n\n更新不会覆盖存档、设置（settings.ini）、键位与游戏目录配置。",
+  "download_url": "https://github.com/sixiaomo/XINMO-Launcher/releases/download/v7.0.5/Xinmo70-VODKA-rc3-HAN-Setup-7.0.5.exe",
+  "package_size": 939051392,
+  "sha256": "5AD8A4750B8DA703ACC5D1BF3825E9626FADB653F66EB15A43C5113D56BF94B0",
+  "package_type": "installer",
+  "signature": "",
+  "rollout": {
+    "gray_percent": 100,
+    "whitelist": [],
+    "min_supported_version": "",
+    "force_update": false
+  },
+  "delta_manifest_url": ""
+}
