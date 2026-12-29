@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "kind": "file-delta",
+  "version": "7.0.6.1",
+  "from_version": "7.0.6",
+  "release_time": "2026-12-29",
+  "notes": "7.0.6.1 在线热修（R8 云存档超时口径 + R8b 本机 ZIP 存档导入修复）：仅替换 resources/app.asar、resources/bridge/XiaomoLauncher5.UI.exe、XIAOMO-BUILD-INFO.txt；不触碰 data/ 用户数据。",
+  "full": {
+    "url": "https://github.com/sixiaomo/XINMO-Launcher/releases/download/v7.0.6/Xinmo70-VODKA-rc3-HAN-Setup-7.0.6.exe",
+    "size": 939650600,
+    "sha256": "6fedef56faf70e4b7a32f38f5e7e25f8da08e3a19d6054d93c608ec4bd0e81b4"
+  },
+  "files": [
+    {
+      "path": "resources/app.asar",
+      "size": 25986051,
+      "sha256": "6488e7c8d2658c161fb24564245ffc862dac1ae23f136eb9bb52faf40b74078d",
+      "url": "https://github.com/sixiaomo/XINMO-Launcher/releases/download/v7.0.6.1/7.0.6.1-hotfix-app.asar"
+    },
+    {
+      "path": "resources/bridge/XiaomoLauncher5.UI.exe",
+      "size": 61142309,
+      "sha256": "b073e3cf3476ff047e7f4193a1630c199d93558f0b615494128d5253d6790e6f",
+      "url": "https://github.com/sixiaomo/XINMO-Launcher/releases/download/v7.0.6.1/7.0.6.1-hotfix-XiaomoLauncher5.UI.exe"
+    },
+    {
+      "path": "XIAOMO-BUILD-INFO.txt",
+      "size": 8526,
+      "sha256": "364bf97635566b4cb77289831473374ffad07851c291c007dc006986d2859dab",
+      "url": "https://github.com/sixiaomo/XINMO-Launcher/releases/download/v7.0.6.1/7.0.6.1-hotfix-XIAOMO-BUILD-INFO.txt"
+    }
+  ],
+  "remove": []
+}
