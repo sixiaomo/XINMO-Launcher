@@ -1,14 +1,14 @@
 {
-  "latest_version": "7.0.5.0",
-  "version_code": 7005,
+  "latest_version": "7.0.6.1",
+  "version_code": 70061,
   "channel": "stable",
-  "release_time": "2026-12-27",
+  "release_time": "2026-12-29",
   "force_update": false,
   "min_supported_version": "",
-  "release_notes": "【XINMO 7.0.5 正式版 · 2026-12-27】\n\n1. 云存档：改用非腾讯 Supabase Storage 直传/直下（轻量鉴权 + 预签名，40MB/片，80MB 上限），不再使用腾讯 COS 存云存档；\n2. 公告弹窗改版：每次启动自动弹一次，仅点「已阅读」/关闭仅本次隐藏，明确勾选「以后都不要再弹」才持久静默；\n3. 小寞助手 AI：合入最新前端，AI 问答走 Supabase Edge Function xm-ai；\n4. 仅全量更新（无 7.0.4 → 7.0.5 增量）；\n5. 安装包：Xinmo70-VODKA-rc3-HAN-Setup-7.0.5.exe（939,051,392 字节），SHA256：5AD8A4750B8DA703ACC5D1BF3825E9626FADB653F66EB15A43C5113D56BF94B0；已用 Xiaomo Launcher 自签名证书签名。\n\n更新不会覆盖存档、设置（settings.ini）、键位与游戏目录配置。",
-  "download_url": "https://github.com/sixiaomo/XINMO-Launcher/releases/download/v7.0.5/Xinmo70-VODKA-rc3-HAN-Setup-7.0.5.exe",
-  "package_size": 939051392,
-  "sha256": "5AD8A4750B8DA703ACC5D1BF3825E9626FADB653F66EB15A43C5113D56BF94B0",
+  "release_notes": "【XINMO 7.0.6.1 在线热修 · 2026-12-29】\n\n7.0.6 官方版的在线增量热修（约 87 MB，只替换 3 个程序文件：resources\\app.asar、resources\\bridge\\XiaomoLauncher5.UI.exe、XIAOMO-BUILD-INFO.txt；不触碰存档、预设、settings.ini、键位与引擎目录）。\n\n1）云存档「导入失败」修复：云存档拉取/下载/分享与预设切换改为长任务，不再 15 秒误报超时；超时文案改为如实「结果待确认」；拉取成功后回读预设列表复核，下载成功后刷新预设列表。\n2）本机 ZIP 存档导入「提示成功但没生效」修复：识别自己导出的 zip、网上下载的 data/7952987A/saves/… 包、云端同构包等多种结构并归位到存档槽；空包/坏包/无存档包明确提示且不写盘；导入前自动备份；成功后提示实际识别到的存档槽。\n3）版本号更新为 7.0.6.1（桥 FileVersion 7.0.6.1 / 界面 V7.0.6.1）。\n\n升级方式：设置 → 检查更新 → 点「下载并安装（增量优先）」，下载完成后点「重启安装」，启动器自动退出 → 逐文件 SHA-256 复核 → 原子替换（失败自动回滚）→ 重启为 7.0.6.1。若增量不可用/失败会自动回退 7.0.6 官方完整安装包（安装后再检查更新即可拉到热修）。",
+  "download_url": "https://github.com/sixiaomo/XINMO-Launcher/releases/download/v7.0.6/Xinmo70-VODKA-rc3-HAN-Setup-7.0.6.exe",
+  "package_size": 939650600,
+  "sha256": "6FEDEF56FAF70E4B7A32F38F5E7E25F8DA08E3A19D6054D93C608EC4BD0E81B4",
   "package_type": "installer",
   "signature": "",
   "rollout": {
@@ -17,5 +17,5 @@
     "min_supported_version": "",
     "force_update": false
   },
-  "delta_manifest_url": ""
+  "delta_manifest_url": "https://raw.githubusercontent.com/sixiaomo/XINMO-Launcher/main/release/feeds/20261227/delta-7.0.6.1.json"
 }
