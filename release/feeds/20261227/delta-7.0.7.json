@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "kind": "file-delta",
+  "version": "7.0.7",
+  "from_version": "7.0.6",
+  "min_host_version": "7.0.6",
+  "release_time": "2026-12-30",
+  "notes": "7.0.7 全量修复版：增量只替换 resources/app.asar、resources/bridge/XiaomoLauncher5.UI.exe、XIAOMO-BUILD-INFO.txt 三件（不触碰 data/ 用户数据）。含 4 个 P1 修复（Mods 请求带 UA + 内置魔搭清单、强杀回收/关启动器停游戏、update 空参校验、read.* 路径隔离）与更新通道 302/UA 修复，保留 7.0.7 候选与二轮补修全部内容。宿主版本须 >= 7.0.6。",
+  "full": {
+    "url": "https://modelscope.cn/datasets/sixiaomo/XINMO-Launcher/resolve/master/release/Xinmo70-VODKA-rc3-HAN-Setup-7.0.7.exe",
+    "size": 939680792,
+    "sha256": "9b284dd38913f9d56e7eb1b1a6ecb534872b1b8d48099df9391f3fc85f36ad88"
+  },
+  "files": [
+    {
+      "path": "resources/app.asar",
+      "size": 26002567,
+      "sha256": "281fb0cf6bfdb85ab9bc1733bf2e5b87141cea050cc2081cf9ebcba3f57fbd1c",
+      "url": "https://modelscope.cn/datasets/sixiaomo/XINMO-Launcher/resolve/master/release/7.0.7-hotfix-app.asar"
+    },
+    {
+      "path": "resources/bridge/XiaomoLauncher5.UI.exe",
+      "size": 61161262,
+      "sha256": "49bf31d79a2d1fe745fdb11a42797df9665812512050fa81b5e5e6eeea4d569e",
+      "url": "https://modelscope.cn/datasets/sixiaomo/XINMO-Launcher/resolve/master/release/7.0.7-hotfix-XiaomoLauncher5.UI.exe"
+    },
+    {
+      "path": "XIAOMO-BUILD-INFO.txt",
+      "size": 10156,
+      "sha256": "dedcf4bd950f85a1ce7baf4a298a7a84b622928c0f28bef6c6df241409bef7b3",
+      "url": "https://modelscope.cn/datasets/sixiaomo/XINMO-Launcher/resolve/master/release/7.0.7-hotfix-XIAOMO-BUILD-INFO.txt"
+    }
+  ],
+  "remove": []
+}
