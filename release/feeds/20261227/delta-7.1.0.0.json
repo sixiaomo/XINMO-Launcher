@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "kind": "file-delta",
+  "version": "7.1.0.0",
+  "from_version": "7.0.6",
+  "min_host_version": "7.0.6",
+  "release_time": "2026-12-30",
+  "notes": "XINMO 7.1 全量版增量清单：仅替换 3 个相对上一正式版变化的程序/清单文件，不触碰 data/ 用户数据。完整安装请使用 Setup-7.1.exe。",
+  "full": {
+    "url": "https://modelscope.cn/datasets/sixiaomo/XINMO-Launcher/resolve/master/release/Xinmo70-VODKA-rc3-HAN-Setup-7.1.exe",
+    "size": 939698584,
+    "sha256": "2d93be51cfd022cd65a0ccc56415969a7e0b374076fca8ee5ddfd06486464aa3"
+  },
+  "files": [
+    {
+      "path": "resources/app.asar",
+      "size": 26025623,
+      "sha256": "a38b9fd61643ef0aeb1e1663d17e67f8d0e97ab21d3e9dc789e2137da006bcd8",
+      "url": "https://modelscope.cn/datasets/sixiaomo/XINMO-Launcher/resolve/master/release/7.1.0.0-app.asar"
+    },
+    {
+      "path": "resources/bridge/XiaomoLauncher5.UI.exe",
+      "size": 61176545,
+      "sha256": "945386f43028786fd66bfafb49aabc1359d4cb5cb71fa94a254a70a6efe2af0d",
+      "url": "https://modelscope.cn/datasets/sixiaomo/XINMO-Launcher/resolve/master/release/7.1.0.0-XiaomoLauncher5.UI.exe"
+    },
+    {
+      "path": "XIAOMO-BUILD-INFO.txt",
+      "size": 14591,
+      "sha256": "18e5f63ddb17cbc484129a9e23639d6adb267c2139fef9eb9040637dcead5fc8",
+      "url": "https://modelscope.cn/datasets/sixiaomo/XINMO-Launcher/resolve/master/release/7.1.0.0-XIAOMO-BUILD-INFO.txt"
+    }
+  ],
+  "remove": []
+}
