@@ -1,13 +1,14 @@
 {
-  "latest_version": "7.0.7.1",
-  "version_code": 70071,
+  "latest_version": "7.1.0.0",
+  "version_code": 70100,
   "channel": "stable",
   "release_time": "2026-12-30",
   "force_update": false,
   "min_supported_version": "7.0.6",
-  "release_notes": "【XINMO 7.0.7.1 在线热修 · 2026-12-30】\n\n7.0.7.1 在 7.0.7 全量修复版基础上，修完全量复测遗留的 8 条 P2（均为桥/界面契约与稳定性加固，不新增功能、不触碰 data/ 用户数据）：\n\n1）probe.refresh 的 what 参数严格校验：只接受字符串或字符串数组（procs / engines / logs / hw）；object / number / bool / 数组含非字符串 / 未知探测器名一律回 E_ARGS，不再静默忽略。\n2）本机配置写入串行化：settings.fpsCap.set / settings.set / vodka settings 等写盘走同一把 WriteGate 锁 + 原子替换（带重试）+ 清理 120s 前的陈旧 .tmp-* 文件；并发 5 连写全部成功不再出现 E_WRITE_FAILED，5 秒拿不到锁回 E_BUSY。\n3）bind.read 与 input.bindings.get / bind.write 同源：bind.read(engineId=vodka 等) 改走 BindingsStore 同一份 engines\\<id>\\bindings.ini，写后旧接口可回读一致；不再去读旧 darner-home 文件。\n4）mods.listCatalog 响应透传 cloudSameVersionReplacedCount（云端同版本合法包替换数），live 与缓存分支一致。\n5）JSON-RPC id 严格类型回显：number / string / null 原样回显；bool / object / array 等非法 id 立即回 E_ARGS 且 id 为 null，不再把坏 id 回显给调用方。\n6）孤立目录布局显式报错：启动器根无法解析时（缺 resources 布局），config.read / config.set / read.logDir / cache.getDir 统一回 E_ROOT_UNRESOLVED，不静默回空、不写全局 %APPDATA%。\n7）mods.getModsDir 只读无副作用：纯内存解析并新增 resolvedSource / resolvedExists / readOnly 字段，不再顺手创建引擎默认目录或落盘。\n8）engine.repoPull 确认门：空参 {} 回 E_NEED_CONFIRM，须显式 confirmed=true（界面已自带确认）；不再无确认拉清单写缓存。\n其余内容与 7.0.7 全量修复版一致（4 个 P1 修复 + Mods 工坊/更新通道修复）；安装包仍为 7.0.7 Setup / Portable，热修通过增量更新（本 JSON + 3 文件）覆盖。",
-  "download_url": "https://github.com/sixiaomo/XINMO-Launcher/releases/download/v7.0.7/Xinmo70-VODKA-rc3-HAN-Setup-7.0.7.exe",
-  "package_size": 939680792,
+  "release_notes": "XINMO 7.1 全量发布：展示版本 V7.1，内部/feed/桥版本 7.1.0.0，version_code 70100。安装包、便携包、Tequila 官方包与双路更新 feed 已按发布清单生成。",
+  "download_url": "https://github.com/sixiaomo/XINMO-Launcher/releases/download/v7.1/Xinmo70-VODKA-rc3-HAN-Setup-7.1.exe",
+  "package_size": 939698584,
+  "sha256": "2D93BE51CFD022CD65A0CCC56415969A7E0B374076FCA8EE5DDFD06486464AA3",
   "package_type": "installer",
   "signature": "",
   "rollout": {
@@ -16,5 +17,28 @@
     "min_supported_version": "7.0.6",
     "force_update": false
   },
-  "delta_manifest_url": "https://raw.githubusercontent.com/sixiaomo/XINMO-Launcher/main/release/feeds/20261227/delta-7.0.7.1.json"
+  "delta_manifest_url": "https://raw.githubusercontent.com/sixiaomo/XINMO-Launcher/main/release/feeds/20261227/delta-7.1.0.0.json",
+  "assets": [
+    {
+      "name": "Xinmo70-VODKA-rc3-HAN-Setup-7.1.exe",
+      "type": "installer",
+      "url": "https://github.com/sixiaomo/XINMO-Launcher/releases/download/v7.1/Xinmo70-VODKA-rc3-HAN-Setup-7.1.exe",
+      "size": 939698584,
+      "sha256": "2d93be51cfd022cd65a0ccc56415969a7e0b374076fca8ee5ddfd06486464aa3"
+    },
+    {
+      "name": "Xinmo70-VODKA-rc3-HAN-Portable-7.1.zip",
+      "type": "portable",
+      "url": "https://github.com/sixiaomo/XINMO-Launcher/releases/download/v7.1/Xinmo70-VODKA-rc3-HAN-Portable-7.1.zip",
+      "size": 1039534571,
+      "sha256": "b711ea4aa174a138ddd6486b577d0b05247f91013788578b3691d0505f58d92a"
+    },
+    {
+      "name": "tequila-win64-0.8.2.zip",
+      "type": "tequila-official",
+      "url": "https://github.com/sixiaomo/XINMO-Launcher/releases/download/v7.1/tequila-win64-0.8.2.zip",
+      "size": 72649220,
+      "sha256": "0c89233fc3aa6e0a773ff66c058f27b1f7254201473caa4674898bc4fbf0da74"
+    }
+  ]
 }
