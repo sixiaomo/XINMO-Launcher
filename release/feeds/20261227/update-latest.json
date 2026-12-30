@@ -1,12 +1,12 @@
 {
-  "latest_version": "7.0.7.0",
-  "version_code": 70070,
+  "latest_version": "7.0.7.1",
+  "version_code": 70071,
   "channel": "stable",
   "release_time": "2026-12-30",
   "force_update": false,
   "min_supported_version": "7.0.6",
-  "release_notes": "【XINMO 7.0.7 全量修复版 · 2026-12-30】\n\n7.0.7 在候选版（更新安装交接门 / 云存档幂等与安全 / 画质·显卡预设 / 排行榜采样 / 路由守卫补全 / 端点切魔搭 + 增量最低版本门槛）与二轮补修（Mods 工坊同版本云端合法包替换、独立桥 LauncherRoot 解析、陈旧临时 modsDir 清理、台账自愈、license/sourceUrl 兜底）基础上，修完全量复测发现的 4 个 P1 与 2 处更新通道隐患：\n\n1）Mods 工坊云端下载修复：桥的清单/下载请求统一带 UA（XiaomoLauncher5-Bridge/1.0），修复魔搭直链 403；内置 mods-repo\\index.json 换为魔搭清单（36 项全部 modelscope.cn 直链，旧 tcloudbaseapp 域名清零）。实测 36/36 云端包可下，桥内安装 35/36 成功 + 1 项（community.vise）因与 Kerosene 共用 xinput 加载器按设计互斥提示后单独复测成功。\n2）运行态可靠性：新增主进程级运行态看门狗（1.2s 轮询 engine.current → 游戏被强杀/崩溃后数秒内回收界面运行态，不再受窗口被全屏游戏遮挡时 Chromium 定时器节流影响）；游戏运行中关闭启动器会先经桥结束游戏进程（launch.stop gracefulMs=1200，最多等 7s），不再残留 vodka.exe。\n3）更新安全：update.download / update.deltaDownload 空参数直接返回 E_ARGS，不再回落默认清单误拉起 939MB 安装包下载。\n4）读取隔离：read.file / read.logTail / read.logs / read.path 统一走路径白名单（仅启动器根/配置/缓存/存档等允许根；拒 UNC、设备路径、相对路径与 junction 逃逸，返回 E_DENIED）。\n5）更新通道：更新传输跟随魔搭 302 重定向（https→https，≤3 跳，仍禁降级）并补 UA，update.check 恢复读取魔搭 feed。\n6）完整保留 7.0.6.1 / 7.0.6.2 热修内容（云存档超时口径、本机 ZIP 存档导入、默认链接魔搭、增量最低版本门槛）。",
-  "download_url": "https://github.com/sixiaomo/XINMO-Launcher/releases/download/v7.0.7/Xinmo70-VODKA-rc3-HAN-Setup-7.0.7.exe",
+  "release_notes": "【XINMO 7.0.7.1 在线热修 · 2026-12-30】\n\n7.0.7.1 在 7.0.7 全量修复版基础上，修完全量复测遗留的 8 条 P2（均为桥/界面契约与稳定性加固，不新增功能、不触碰 data/ 用户数据）：\n\n1）probe.refresh 的 what 参数严格校验：只接受字符串或字符串数组（procs / engines / logs / hw）；object / number / bool / 数组含非字符串 / 未知探测器名一律回 E_ARGS，不再静默忽略。\n2）本机配置写入串行化：settings.fpsCap.set / settings.set / vodka settings 等写盘走同一把 WriteGate 锁 + 原子替换（带重试）+ 清理 120s 前的陈旧 .tmp-* 文件；并发 5 连写全部成功不再出现 E_WRITE_FAILED，5 秒拿不到锁回 E_BUSY。\n3）bind.read 与 input.bindings.get / bind.write 同源：bind.read(engineId=vodka 等) 改走 BindingsStore 同一份 engines\\<id>\\bindings.ini，写后旧接口可回读一致；不再去读旧 darner-home 文件。\n4）mods.listCatalog 响应透传 cloudSameVersionReplacedCount（云端同版本合法包替换数），live 与缓存分支一致。\n5）JSON-RPC id 严格类型回显：number / string / null 原样回显；bool / object / array 等非法 id 立即回 E_ARGS 且 id 为 null，不再把坏 id 回显给调用方。\n6）孤立目录布局显式报错：启动器根无法解析时（缺 resources 布局），config.read / config.set / read.logDir / cache.getDir 统一回 E_ROOT_UNRESOLVED，不静默回空、不写全局 %APPDATA%。\n7）mods.getModsDir 只读无副作用：纯内存解析并新增 resolvedSource / resolvedExists / readOnly 字段，不再顺手创建引擎默认目录或落盘。\n8）engine.repoPull 确认门：空参 {} 回 E_NEED_CONFIRM，须显式 confirmed=true（界面已自带确认）；不再无确认拉清单写缓存。\n其余内容与 7.0.7 全量修复版一致（4 个 P1 修复 + Mods 工坊/更新通道修复）；安装包仍为 7.0.7 Setup / Portable，热修通过增量更新（本 JSON + 3 文件）覆盖。",
+  "download_url": "https://github.com/sixiaomo/XINMO-Launcher/releases/download/v7.0.7.1/Xinmo70-VODKA-rc3-HAN-Setup-7.0.7.exe",
   "package_size": 939680792,
   "package_type": "installer",
   "signature": "",
@@ -16,5 +16,5 @@
     "min_supported_version": "7.0.6",
     "force_update": false
   },
-  "delta_manifest_url": "https://raw.githubusercontent.com/sixiaomo/XINMO-Launcher/main/release/feeds/20261227/delta-7.0.7.json"
+  "delta_manifest_url": "https://raw.githubusercontent.com/sixiaomo/XINMO-Launcher/main/release/feeds/20261227/delta-7.0.7.1.json"
 }
