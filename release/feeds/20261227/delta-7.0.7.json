@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "kind": "file-delta",
-  "version": "7.0.7",
+  "version": "7.0.7.0",
   "from_version": "7.0.6",
   "min_host_version": "7.0.6",
   "release_time": "2026-12-30",
