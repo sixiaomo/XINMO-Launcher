@@ -1,21 +1,20 @@
 {
-  "latest_version": "7.0.6.1",
-  "version_code": 70061,
+  "latest_version": "7.0.7",
+  "version_code": 70070,
   "channel": "stable",
-  "release_time": "2026-12-29",
+  "release_time": "2026-12-30",
   "force_update": false,
-  "min_supported_version": "",
-  "release_notes": "【XINMO 7.0.6.1 在线热修 · 2026-12-29】\n\n7.0.6 官方版的在线增量热修（约 87 MB，只替换 3 个程序文件：resources\\app.asar、resources\\bridge\\XiaomoLauncher5.UI.exe、XIAOMO-BUILD-INFO.txt；不触碰存档、预设、settings.ini、键位与引擎目录）。\n\n1）云存档「导入失败」修复：云存档拉取/下载/分享与预设切换改为长任务，不再 15 秒误报超时；超时文案改为如实「结果待确认」；拉取成功后回读预设列表复核，下载成功后刷新预设列表。\n2）本机 ZIP 存档导入「提示成功但没生效」修复：识别自己导出的 zip、网上下载的 data/7952987A/saves/… 包、云端同构包等多种结构并归位到存档槽；空包/坏包/无存档包明确提示且不写盘；导入前自动备份；成功后提示实际识别到的存档槽。\n3）版本号更新为 7.0.6.1（桥 FileVersion 7.0.6.1 / 界面 V7.0.6.1）。\n\n升级方式：设置 → 检查更新 → 点「下载并安装（增量优先）」，下载完成后点「重启安装」，启动器自动退出 → 逐文件 SHA-256 复核 → 原子替换（失败自动回滚）→ 重启为 7.0.6.1。若增量不可用/失败会自动回退 7.0.6 官方完整安装包（安装后再检查更新即可拉到热修）。",
-  "download_url": "https://github.com/sixiaomo/XINMO-Launcher/releases/download/v7.0.6/Xinmo70-VODKA-rc3-HAN-Setup-7.0.6.exe",
-  "package_size": 939650600,
-  "sha256": "6FEDEF56FAF70E4B7A32F38F5E7E25F8DA08E3A19D6054D93C608EC4BD0E81B4",
+  "min_supported_version": "7.0.6",
+  "release_notes": "【XINMO 7.0.7 全量修复版 · 2026-12-30】\n\n7.0.7 在候选版（更新安装交接门 / 云存档幂等与安全 / 画质·显卡预设 / 排行榜采样 / 路由守卫补全 / 端点切魔搭 + 增量最低版本门槛）与二轮补修（Mods 工坊同版本云端合法包替换、独立桥 LauncherRoot 解析、陈旧临时 modsDir 清理、台账自愈、license/sourceUrl 兜底）基础上，修完全量复测发现的 4 个 P1 与 2 处更新通道隐患：\n\n1）Mods 工坊云端下载修复：桥的清单/下载请求统一带 UA（XiaomoLauncher5-Bridge/1.0），修复魔搭直链 403；内置 mods-repo\\index.json 换为魔搭清单（36 项全部 modelscope.cn 直链，旧 tcloudbaseapp 域名清零）。实测 36/36 云端包可下，桥内安装 35/36 成功 + 1 项（community.vise）因与 Kerosene 共用 xinput 加载器按设计互斥提示后单独复测成功。\n2）运行态可靠性：新增主进程级运行态看门狗（1.2s 轮询 engine.current → 游戏被强杀/崩溃后数秒内回收界面运行态，不再受窗口被全屏游戏遮挡时 Chromium 定时器节流影响）；游戏运行中关闭启动器会先经桥结束游戏进程（launch.stop gracefulMs=1200，最多等 7s），不再残留 vodka.exe。\n3）更新安全：update.download / update.deltaDownload 空参数直接返回 E_ARGS，不再回落默认清单误拉起 939MB 安装包下载。\n4）读取隔离：read.file / read.logTail / read.logs / read.path 统一走路径白名单（仅启动器根/配置/缓存/存档等允许根；拒 UNC、设备路径、相对路径与 junction 逃逸，返回 E_DENIED）。\n5）更新通道：更新传输跟随魔搭 302 重定向（https→https，≤3 跳，仍禁降级）并补 UA，update.check 恢复读取魔搭 feed。\n6）完整保留 7.0.6.1 / 7.0.6.2 热修内容（云存档超时口径、本机 ZIP 存档导入、默认链接魔搭、增量最低版本门槛）。",
+  "download_url": "https://github.com/sixiaomo/XINMO-Launcher/releases/download/v7.0.7/Xinmo70-VODKA-rc3-HAN-Setup-7.0.7.exe",
+  "package_size": 939680792,
   "package_type": "installer",
   "signature": "",
   "rollout": {
     "gray_percent": 100,
     "whitelist": [],
-    "min_supported_version": "",
+    "min_supported_version": "7.0.6",
     "force_update": false
   },
-  "delta_manifest_url": "https://raw.githubusercontent.com/sixiaomo/XINMO-Launcher/main/release/feeds/20261227/delta-7.0.6.1.json"
+  "delta_manifest_url": "https://raw.githubusercontent.com/sixiaomo/XINMO-Launcher/main/release/feeds/20261227/delta-7.0.7.json"
 }
